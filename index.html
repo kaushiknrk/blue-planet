@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Life Below Water — UN SDG Goal 14 awareness platform dedicated to ocean conservation, marine biodiversity, and sustainable futures." />
+  <meta name="keywords" content="SDG 14, ocean conservation, marine life, coral reefs, plastic pollution, sustainable fishing" />
+  <title>Life Below Water | SDG Goal 14</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======================== LOADER ======================== -->
+  <div id="loader" aria-label="Loading" role="status">
+    <div class="loader-inner">
+      <svg class="wave-loader" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+        <path class="wave-path" d="M0,30 C50,10 100,50 150,30 C175,20 190,35 200,30 L200,60 L0,60 Z"/>
+      </svg>
+      <span class="loader-text">Diving In...</span>
+    </div>
+  </div>
+
+  <!-- ======================== NAV ======================== -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" aria-label="Life Below Water Home">
+        <span class="logo-icon">🌊</span>
+        <span class="logo-text">BluePlanet</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#about" class="nav-link">About SDG 14</a></li>
+        <li><a href="#ecosystems" class="nav-link">Ecosystems</a></li>
+        <li><a href="#biodiversity" class="nav-link">Biodiversity</a></li>
+        <li><a href="#threats" class="nav-link">Threats</a></li>
+        <li><a href="#conservation" class="nav-link">Conservation</a></li>
+        <li><a href="#data" class="nav-link">Data</a></li>
+        <li><a href="#quiz" class="nav-link">Quiz</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <span class="theme-icon">☀️</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================== HERO ======================== -->
+  <section id="home" class="hero" aria-label="Hero section">
+    <div class="hero-ocean">
+      <div class="hero-layer layer1"></div>
+      <div class="hero-layer layer2"></div>
+      <div class="hero-layer layer3"></div>
+      <div class="bubbles" aria-hidden="true">
+        <div class="bubble" style="--i:1"></div>
+        <div class="bubble" style="--i:2"></div>
+        <div class="bubble" style="--i:3"></div>
+        <div class="bubble" style="--i:4"></div>
+        <div class="bubble" style="--i:5"></div>
+        <div class="bubble" style="--i:6"></div>
+        <div class="bubble" style="--i:7"></div>
+        <div class="bubble" style="--i:8"></div>
+      </div>
+      <div class="fish-school" aria-hidden="true">
+        <span class="fish" style="--i:1">🐠</span>
+        <span class="fish" style="--i:2">🐟</span>
+        <span class="fish" style="--i:3">🐡</span>
+        <span class="fish" style="--i:4">🐠</span>
+        <span class="fish" style="--i:5">🦈</span>
+      </div>
+    </div>
+    <div class="hero-content fade-in-hero">
+      <div class="sdg-badge">UN SDG Goal 14</div>
+      <h1 class="hero-title">
+        <span class="title-line">Life</span>
+        <span class="title-line accent">Below Water</span>
+      </h1>
+      <p class="hero-tagline">Conserve and sustainably use the oceans, seas and marine resources for sustainable development</p>
+      <div class="hero-cta-group">
+        <a href="#about" class="btn btn-primary" aria-label="Explore the oceans">
+          <span>Explore Oceans</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </a>
+        <a href="#quiz" class="btn btn-outline" aria-label="Take the ocean quiz">Take the Quiz</a>
+      </div>
+      <div class="hero-stats" role="list" aria-label="Key ocean statistics">
+        <div class="hero-stat" role="listitem">
+          <span class="stat-num" data-target="71">0</span><span>%</span>
+          <span class="stat-label">Earth covered by ocean</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <span class="stat-num" data-target="80">0</span><span>%</span>
+          <span class="stat-label">Oxygen from oceans</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <span class="stat-num" data-target="3">0</span><span>B</span>
+          <span class="stat-label">People rely on seafood</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ======================== ABOUT SDG 14 ======================== -->
+  <section id="about" class="section about-section" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Understanding</span>
+        <h2 id="about-heading" class="section-title">About SDG Goal 14</h2>
+        <p class="section-subtitle">The United Nations Sustainable Development Goal 14 calls for urgent action to conserve our oceans</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <div class="about-card glass-card">
+            <div class="about-icon" aria-hidden="true">🎯</div>
+            <h3>The Mission</h3>
+            <p>SDG 14 — adopted in 2015 as part of the 2030 Agenda for Sustainable Development — aims to prevent and reduce marine pollution, protect marine and coastal ecosystems, and ensure sustainable fishing practices globally.</p>
+          </div>
+          <div class="about-card glass-card">
+            <div class="about-icon" aria-hidden="true">🌍</div>
+            <h3>Global Relevance</h3>
+            <p>Oceans cover over 70% of our planet. They regulate climate, produce half the oxygen we breathe, and support over 3 billion livelihoods worldwide. Yet today, over 90% of fish stocks are overexploited or fully exploited.</p>
+          </div>
+          <div class="about-card glass-card">
+            <div class="about-icon" aria-hidden="true">📜</div>
+            <h3>Historical Context</h3>
+            <p>Since the Industrial Revolution, ocean temperatures have risen by 0.13°C per decade. The Great Pacific Garbage Patch — twice the size of Texas — formed over just 60 years of plastic use. The crisis is recent, and reversible.</p>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="importance-wheel" aria-label="Ocean importance wheel">
+            <div class="wheel-center">
+              <span>🌊</span>
+              <p>Ocean Importance</p>
+            </div>
+            <div class="wheel-item wi1">
+              <div class="wi-icon">💨</div>
+              <p>Oxygen<br>Production</p>
+            </div>
+            <div class="wheel-item wi2">
+              <div class="wi-icon">🌡️</div>
+              <p>Climate<br>Regulation</p>
+            </div>
+            <div class="wheel-item wi3">
+              <div class="wi-icon">🐠</div>
+              <p>Biodiversity<br>Hub</p>
+            </div>
+            <div class="wheel-item wi4">
+              <div class="wi-icon">💰</div>
+              <p>Economic<br>Resource</p>
+            </div>
+            <div class="wheel-item wi5">
+              <div class="wi-icon">🍽️</div>
+              <p>Food<br>Security</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== ECOSYSTEMS ======================== -->
+  <section id="ecosystems" class="section ecosystems-section" aria-labelledby="ecosystems-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Explore</span>
+        <h2 id="ecosystems-heading" class="section-title">Marine Ecosystems</h2>
+        <p class="section-subtitle">From sunlit shallows to crushing abyssal depths — four worlds beneath the waves</p>
+      </div>
+      <div class="ecosystem-tabs">
+        <div class="tab-nav" role="tablist" aria-label="Marine ecosystem categories">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-coral" data-tab="coral">🪸 Coral Reefs</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-deep" data-tab="deep">🦑 Deep Sea</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-coastal" data-tab="coastal">🌿 Coastal</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-fresh" data-tab="fresh">💧 Freshwater</button>
+        </div>
+        <div class="tab-content" id="tab-coral" role="tabpanel" aria-label="Coral Reefs">
+          <div class="eco-card active">
+            <div class="eco-visual coral-bg" aria-hidden="true">
+              <div class="eco-emoji-scene">🪸🐠🐡🦀🦞🐙</div>
+            </div>
+            <div class="eco-info">
+              <h3>Coral Reef Ecosystems</h3>
+              <p>Often called "rainforests of the sea," coral reefs occupy less than 1% of the ocean floor yet support <strong>25% of all marine species</strong>. Built by tiny polyps over thousands of years, these living architectures provide shelter, breeding grounds, and feeding zones for an extraordinary diversity of life.</p>
+              <div class="eco-facts">
+                <div class="eco-fact">
+                  <span class="fact-num">600M</span>
+                  <span class="fact-label">People depend on reefs</span>
+                </div>
+                <div class="eco-fact">
+                  <span class="fact-num">$9.9T</span>
+                  <span class="fact-label">Estimated economic value</span>
+                </div>
+                <div class="eco-fact">
+                  <span class="fact-num">50%</span>
+                  <span class="fact-label">Reefs lost since 1950</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content hidden" id="tab-deep" role="tabpanel" aria-label="Deep Sea">
+          <div class="eco-card">
+            <div class="eco-visual deep-bg" aria-hidden="true">
+              <div class="eco-emoji-scene">🦑🐙🦐🫧🌑✨</div>
+            </div>
+            <div class="eco-info">
+              <h3>Deep Sea Ecosystems</h3>
+              <p>Below 200 meters lies a realm of perpetual darkness, crushing pressure, and near-freezing temperatures. Yet life thrives — from bioluminescent creatures to chemosynthetic communities around hydrothermal vents. The deep sea remains <strong>95% unexplored</strong>, Earth's greatest scientific frontier.</p>
+              <div class="eco-facts">
+                <div class="eco-fact">
+                  <span class="fact-num">11km</span>
+                  <span class="fact-label">Mariana Trench depth</span>
+                </div>
+                <div class="eco-fact">
+                  <span class="fact-num">95%</span>
+                  <span class="fact-label">Still unexplored</span>
+                </div>
+                <div class="eco-fact">
+                  <span class="fact-num">200K+</span>
+                  <span class="fact-label">Known deep-sea species</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content hidden" id="tab-coastal" role="tabpanel" aria-label="Coastal Ecosystems">
+          <div class="eco-card">
+            <div class="eco-visual coastal-bg" aria-hidden="true">
+              <div class="eco-emoji-scene">🌿🦩🐊🦦🦀🌊</div>
+            </div>
+            <div class="eco-info">
+              <h3>Coastal Ecosystems</h3>
+              <p>Mangroves, seagrass beds, estuaries, and salt marshes form the vital interface between land and sea. These ecosystems are among the most productive on Earth, serving as nurseries for 85% of commercially important fish species and storing <strong>50× more carbon per acre</strong> than tropical rainforests.</p>
+              <div class="eco-facts">
+                <div class="eco-fact">
+                  <span class="fact-num">85%</span>
+                  <span class="fact-label">Fish use as nurseries</span>
+                </div>
+                <div class="eco-fact">
+                  <span class="fact-num">50×</span>
+                  <span class="fact-label">More carbon than forests</span>
+                </div>
+                <div class="eco-fact">
+                  <span class="fact-num">35%</span>
+                  <span class="fact-label">Mangroves lost (30 yrs)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content hidden" id="tab-fresh" role="tabpanel" aria-label="Freshwater Systems">
+          <div class="eco-card">
+            <div class="eco-visual fresh-bg" aria-hidden="true">
+              <div class="eco-emoji-scene">🐸🦭🐟🦦🦢💧</div>
+            </div>
+            <div class="eco-info">
+              <h3>Freshwater Systems</h3>
+              <p>Rivers, lakes, wetlands, and streams cover only 1% of Earth's surface but harbor <strong>10% of all animal species</strong>. Freshwater ecosystems connect land and sea through nutrient cycles and species migration. Freshwater biodiversity is declining twice as fast as marine or terrestrial biodiversity.</p>
+              <div class="eco-facts">
+                <div class="eco-fact">
+                  <span class="fact-num">10%</span>
+                  <span class="fact-label">All animal species</span>
+                </div>
+                <div class="eco-fact">
+                  <span class="fact-num">2×</span>
+                  <span class="fact-label">Faster decline rate</span>
+                </div>
+                <div class="eco-fact">
+                  <span class="fact-num">40%</span>
+                  <span class="fact-label">Freshwater species at risk</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== BIODIVERSITY ======================== -->
+  <section id="biodiversity" class="section biodiversity-section" aria-labelledby="bio-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Discover</span>
+        <h2 id="bio-heading" class="section-title">Marine Biodiversity</h2>
+        <p class="section-subtitle">Over 230,000 known species inhabit our oceans — with millions yet to be discovered</p>
+      </div>
+      <div class="bio-grid">
+        <!-- Fish -->
+        <article class="bio-card reveal" tabindex="0" aria-label="Fish species information">
+          <div class="bio-card-front">
+            <div class="bio-emoji" aria-hidden="true">🐠</div>
+            <div class="bio-wave" aria-hidden="true"></div>
+            <h3>Fish</h3>
+            <span class="bio-count">34,000+ species</span>
+          </div>
+          <div class="bio-card-back">
+            <h3>Fish</h3>
+            <p>From the tiny pygmy seahorse (2cm) to the massive whale shark (12m), fish display astonishing diversity. They are a primary protein source for 1 billion people globally. Over 1/3 of fish populations are currently overfished beyond sustainable levels.</p>
+            <div class="bio-tags">
+              <span class="tag">Vertebrates</span>
+              <span class="tag">Primary protein</span>
+              <span class="tag">At risk</span>
+            </div>
+          </div>
+        </article>
+        <!-- Marine Mammals -->
+        <article class="bio-card reveal" tabindex="0" aria-label="Marine mammals information">
+          <div class="bio-card-front">
+            <div class="bio-emoji" aria-hidden="true">🐬</div>
+            <div class="bio-wave" aria-hidden="true"></div>
+            <h3>Marine Mammals</h3>
+            <span class="bio-count">130 species</span>
+          </div>
+          <div class="bio-card-back">
+            <h3>Marine Mammals</h3>
+            <p>Whales, dolphins, seals, and manatees evolved from land ancestors. Blue whales — the largest animals ever — communicate via infrasound across ocean basins. Today, 25% of marine mammal species face extinction threats from hunting, entanglement, and noise pollution.</p>
+            <div class="bio-tags">
+              <span class="tag">Warm-blooded</span>
+              <span class="tag">Intelligent</span>
+              <span class="tag">Threatened</span>
+            </div>
+          </div>
+        </article>
+        <!-- Sea Turtles -->
+        <article class="bio-card reveal" tabindex="0" aria-label="Sea turtles information">
+          <div class="bio-card-front">
+            <div class="bio-emoji" aria-hidden="true">🐢</div>
+            <div class="bio-wave" aria-hidden="true"></div>
+            <h3>Sea Turtles</h3>
+            <span class="bio-count">7 species</span>
+          </div>
+          <div class="bio-card-back">
+            <h3>Sea Turtles</h3>
+            <p>Ancient mariners that have survived 100 million years are now critically endangered. Leatherback turtles can dive to 1,000m and travel 10,000km. All 7 species face threats: 6 are listed as threatened or endangered due to plastic ingestion, bycatch, and habitat loss.</p>
+            <div class="bio-tags">
+              <span class="tag">100M years old</span>
+              <span class="tag">Long-distance</span>
+              <span class="tag">Endangered</span>
+            </div>
+          </div>
+        </article>
+        <!-- Plankton -->
+        <article class="bio-card reveal" tabindex="0" aria-label="Plankton information">
+          <div class="bio-card-front">
+            <div class="bio-emoji" aria-hidden="true">🦠</div>
+            <div class="bio-wave" aria-hidden="true"></div>
+            <h3>Plankton</h3>
+            <span class="bio-count">Trillions of individuals</span>
+          </div>
+          <div class="bio-card-back">
+            <h3>Plankton</h3>
+            <p>Invisible to the naked eye yet indispensable. Phytoplankton produce over 50% of Earth's oxygen through photosynthesis. They form the base of virtually every marine food chain. Rising ocean temperatures and acidification are causing alarming declines in phytoplankton populations.</p>
+            <div class="bio-tags">
+              <span class="tag">50% oxygen</span>
+              <span class="tag">Foundation species</span>
+              <span class="tag">Declining</span>
+            </div>
+          </div>
+        </article>
+        <!-- Sharks -->
+        <article class="bio-card reveal" tabindex="0" aria-label="Sharks information">
+          <div class="bio-card-front">
+            <div class="bio-emoji" aria-hidden="true">🦈</div>
+            <div class="bio-wave" aria-hidden="true"></div>
+            <h3>Sharks & Rays</h3>
+            <span class="bio-count">500+ species</span>
+          </div>
+          <div class="bio-card-back">
+            <h3>Sharks & Rays</h3>
+            <p>Apex predators that have shaped ocean ecosystems for 450 million years. Sharks regulate prey populations, maintaining the entire food web. Tragically, over 100 million sharks are killed annually, primarily for the fin trade. 1 in 4 shark species now faces extinction.</p>
+            <div class="bio-tags">
+              <span class="tag">Apex predator</span>
+              <span class="tag">450M years old</span>
+              <span class="tag">Critically at risk</span>
+            </div>
+          </div>
+        </article>
+        <!-- Corals -->
+        <article class="bio-card reveal" tabindex="0" aria-label="Corals information">
+          <div class="bio-card-front">
+            <div class="bio-emoji" aria-hidden="true">🪸</div>
+            <div class="bio-wave" aria-hidden="true"></div>
+            <h3>Corals</h3>
+            <span class="bio-count">800+ species</span>
+          </div>
+          <div class="bio-card-back">
+            <h3>Corals</h3>
+            <p>Neither plant nor rock — corals are living animals. Each coral polyp houses photosynthetic algae called zooxanthellae in a symbiotic relationship. When stressed by heat or pollution, they expel the algae and "bleach." Since 1998, global bleaching events have devastated 50% of the Great Barrier Reef.</p>
+            <div class="bio-tags">
+              <span class="tag">Living animals</span>
+              <span class="tag">Symbiotic</span>
+              <span class="tag">Bleaching crisis</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== THREATS ======================== -->
+  <section id="threats" class="section threats-section" aria-labelledby="threats-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Crisis</span>
+        <h2 id="threats-heading" class="section-title">Threats to Marine Life</h2>
+        <p class="section-subtitle">Human activity has pushed our oceans to a tipping point — the damage is real and accelerating</p>
+      </div>
+      <div class="threats-grid">
+        <div class="threat-card reveal" data-threat="plastic" role="article">
+          <div class="threat-icon-wrap">
+            <div class="threat-icon" aria-hidden="true">🗑️</div>
+            <div class="threat-pulse" aria-hidden="true"></div>
+          </div>
+          <h3>Plastic Pollution</h3>
+          <p>8 million tons of plastic enter the ocean every year. Microplastics have been found in the deepest ocean trenches and in human blood. Marine animals mistake plastic for food, leading to starvation and poisoning.</p>
+          <div class="threat-stat-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Threat severity: 85%">
+            <div class="bar-fill" style="--pct:85%"></div>
+            <span class="bar-label">Severity: 85%</span>
+          </div>
+        </div>
+        <div class="threat-card reveal" data-threat="overfishing" role="article">
+          <div class="threat-icon-wrap">
+            <div class="threat-icon" aria-hidden="true">🎣</div>
+            <div class="threat-pulse" aria-hidden="true"></div>
+          </div>
+          <h3>Overfishing</h3>
+          <p>34% of global fish stocks are harvested at unsustainable levels. Ghost fishing by abandoned nets traps millions of marine animals annually. Destructive practices like bottom trawling devastate entire seafloor ecosystems in minutes.</p>
+          <div class="threat-stat-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Threat severity: 90%">
+            <div class="bar-fill" style="--pct:90%"></div>
+            <span class="bar-label">Severity: 90%</span>
+          </div>
+        </div>
+        <div class="threat-card reveal" data-threat="climate" role="article">
+          <div class="threat-icon-wrap">
+            <div class="threat-icon" aria-hidden="true">🌡️</div>
+            <div class="threat-pulse" aria-hidden="true"></div>
+          </div>
+          <h3>Climate Change</h3>
+          <p>Oceans have absorbed 90% of excess heat from global warming. Since 1900, sea levels have risen 20cm. Warm water triggers mass coral bleaching events. Melting ice caps alter ocean circulation patterns, affecting weather globally.</p>
+          <div class="threat-stat-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Threat severity: 95%">
+            <div class="bar-fill" style="--pct:95%"></div>
+            <span class="bar-label">Severity: 95%</span>
+          </div>
+        </div>
+        <div class="threat-card reveal" data-threat="acidification" role="article">
+          <div class="threat-icon-wrap">
+            <div class="threat-icon" aria-hidden="true">⚗️</div>
+            <div class="threat-pulse" aria-hidden="true"></div>
+          </div>
+          <h3>Ocean Acidification</h3>
+          <p>Since pre-industrial times, ocean acidity has increased by 26%. As CO₂ dissolves into seawater, it forms carbonic acid. This dissolves the calcium carbonate shells of oysters, mussels, and corals — threatening entire ecosystems at their foundation.</p>
+          <div class="threat-stat-bar" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Threat severity: 78%">
+            <div class="bar-fill" style="--pct:78%"></div>
+            <span class="bar-label">Severity: 78%</span>
+          </div>
+        </div>
+        <div class="threat-card reveal" data-threat="oil" role="article">
+          <div class="threat-icon-wrap">
+            <div class="threat-icon" aria-hidden="true">🛢️</div>
+            <div class="threat-pulse" aria-hidden="true"></div>
+          </div>
+          <h3>Oil Spills</h3>
+          <p>A single oil spill can devastate thousands of square miles of marine habitat. Oil coats seabirds and marine mammals, blocking UV protection, insulation, and buoyancy. Hydrocarbons contaminate the food chain for decades after the initial spill.</p>
+          <div class="threat-stat-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Threat severity: 65%">
+            <div class="bar-fill" style="--pct:65%"></div>
+            <span class="bar-label">Severity: 65%</span>
+          </div>
+        </div>
+        <div class="threat-card reveal" data-threat="noise" role="article">
+          <div class="threat-icon-wrap">
+            <div class="threat-icon" aria-hidden="true">📡</div>
+            <div class="threat-pulse" aria-hidden="true"></div>
+          </div>
+          <h3>Noise & Light Pollution</h3>
+          <p>Underwater noise from shipping, sonar, and drilling disrupts whale communication and navigation, causing strandings. Artificial light near coastlines confuses sea turtle hatchlings, preventing them from reaching the ocean after hatching.</p>
+          <div class="threat-stat-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Threat severity: 55%">
+            <div class="bar-fill" style="--pct:55%"></div>
+            <span class="bar-label">Severity: 55%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CONSERVATION ======================== -->
+  <section id="conservation" class="section conservation-section" aria-labelledby="conservation-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Solutions</span>
+        <h2 id="conservation-heading" class="section-title">Conservation & Action</h2>
+        <p class="section-subtitle">Every action counts — from global policy to personal choices</p>
+      </div>
+      <div class="conservation-layout">
+        <div class="cons-card-large reveal glass-card">
+          <div class="cons-icon" aria-hidden="true">🌐</div>
+          <h3>Marine Protected Areas</h3>
+          <p>MPAs are the national parks of the ocean — zones where human activity is regulated to protect ecosystems. Currently, only <strong>8% of the ocean</strong> is protected. Scientists advocate for 30% protection by 2030 (the "30×30" goal) to halt biodiversity collapse.</p>
+          <div class="cons-progress">
+            <div class="cp-bar">
+              <div class="cp-fill" style="--w: 8%"></div>
+            </div>
+            <span>8% protected now → goal: 30%</span>
+          </div>
+        </div>
+        <div class="cons-card-large reveal glass-card">
+          <div class="cons-icon" aria-hidden="true">🎣</div>
+          <h3>Sustainable Fishing</h3>
+          <p>Switching to pole-and-line fishing, implementing catch quotas, and eliminating harmful subsidies to overfishing industries can allow stocks to recover. MSC-certified sustainable seafood gives consumers the power to drive change at the supermarket.</p>
+          <div class="cons-tags">
+            <span class="ctag">✅ MSC Certification</span>
+            <span class="ctag">✅ Catch Limits</span>
+            <span class="ctag">✅ Bycatch Reduction</span>
+          </div>
+        </div>
+        <div class="cons-card-large reveal glass-card">
+          <div class="cons-icon" aria-hidden="true">♻️</div>
+          <h3>Plastic Reduction</h3>
+          <p>130+ countries have passed plastic legislation. The UN is developing a global plastics treaty. Innovations like biodegradable packaging, ocean cleanup systems, and deposit return schemes are already showing measurable impact on coastal pollution.</p>
+          <div class="cons-tags">
+            <span class="ctag">✅ Plastic Treaty 2024</span>
+            <span class="ctag">✅ Ocean Cleanup</span>
+            <span class="ctag">✅ Bans Working</span>
+          </div>
+        </div>
+        <div class="cons-card-large reveal glass-card">
+          <div class="cons-icon" aria-hidden="true">🌱</div>
+          <h3>Blue Carbon Projects</h3>
+          <p>Restoring mangroves, seagrass beds, and salt marshes sequesters carbon while rebuilding coastal resilience. Blue carbon ecosystems can capture 5× more carbon than tropical forests per unit area, making them crucial climate allies.</p>
+          <div class="cons-tags">
+            <span class="ctag">✅ Mangrove Restoration</span>
+            <span class="ctag">✅ Carbon Credits</span>
+            <span class="ctag">✅ Community-led</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Tips -->
+      <div class="action-tips reveal">
+        <h3 class="tips-heading">🌟 What YOU Can Do Right Now</h3>
+        <div class="tips-grid">
+          <div class="tip-item"><span class="tip-num">01</span><p>Refuse single-use plastics — carry a reusable bottle and bag</p></div>
+          <div class="tip-item"><span class="tip-num">02</span><p>Choose MSC-certified or plant-based seafood options</p></div>
+          <div class="tip-item"><span class="tip-num">03</span><p>Participate in beach or river cleanups in your area</p></div>
+          <div class="tip-item"><span class="tip-num">04</span><p>Reduce your carbon footprint — use public transport, eat less meat</p></div>
+          <div class="tip-item"><span class="tip-num">05</span><p>Support organizations like Ocean Conservancy, WWF, or Sea Shepherd</p></div>
+          <div class="tip-item"><span class="tip-num">06</span><p>Spread awareness — share ocean facts on social media</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== DATA VISUALIZATION ======================== -->
+  <section id="data" class="section data-section" aria-labelledby="data-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Analytics</span>
+        <h2 id="data-heading" class="section-title">Ocean Data Insights</h2>
+        <p class="section-subtitle">The numbers tell a sobering story — but also show where action is working</p>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card glass-card reveal">
+          <h3>Ocean Plastic Pollution (Million Tons)</h3>
+          <canvas id="plasticChart" aria-label="Ocean plastic pollution trend chart" role="img"></canvas>
+        </div>
+        <div class="chart-card glass-card reveal">
+          <h3>Marine Species Population Decline (%)</h3>
+          <canvas id="speciesChart" aria-label="Marine species population decline chart" role="img"></canvas>
+        </div>
+        <div class="chart-card glass-card reveal">
+          <h3>Overfished Stocks vs Sustainable Stocks (%)</h3>
+          <canvas id="fishChart" aria-label="Fish stock sustainability donut chart" role="img"></canvas>
+        </div>
+        <div class="chart-card glass-card reveal">
+          <h3>Ocean Temperature Anomaly (°C above baseline)</h3>
+          <canvas id="tempChart" aria-label="Ocean temperature anomaly trend chart" role="img"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== QUIZ ======================== -->
+  <section id="quiz" class="section quiz-section" aria-labelledby="quiz-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Test Yourself</span>
+        <h2 id="quiz-heading" class="section-title">Ocean Quiz</h2>
+        <p class="section-subtitle">How well do you know our blue planet? Test your knowledge!</p>
+      </div>
+      <div class="quiz-container reveal" role="main" aria-live="polite">
+        <div id="quiz-screen" class="quiz-screen">
+          <div class="quiz-progress-bar" role="progressbar" aria-label="Quiz progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="qpb-fill" id="qpb-fill"></div>
+          </div>
+          <div class="quiz-meta">
+            <span id="quiz-q-num" aria-live="polite">Question 1 / 8</span>
+            <span id="quiz-score-live">Score: 0</span>
+          </div>
+          <div class="quiz-question" id="quiz-question"></div>
+          <div class="quiz-options" id="quiz-options" role="group" aria-label="Answer options"></div>
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="assertive"></div>
+          <button class="btn btn-primary quiz-next" id="quiz-next" style="display:none">Next Question <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+        <div id="quiz-result" class="quiz-result hidden" role="region" aria-label="Quiz results">
+          <div class="result-icon" id="result-icon"></div>
+          <h3 id="result-title"></h3>
+          <p class="result-score" id="result-score"></p>
+          <p id="result-message"></p>
+          <button class="btn btn-primary" id="quiz-restart">
+            <i class="fas fa-redo" aria-hidden="true"></i> Try Again
+          </button>
+        </div>
+      </div>
+      <!-- Fun Facts Generator -->
+      <div class="fun-facts reveal">
+        <h3>🎲 Ocean Fun Fact Generator</h3>
+        <div class="fact-box" id="fact-box" aria-live="polite">
+          <p id="current-fact">Click the button to reveal an ocean fact!</p>
+        </div>
+        <button class="btn btn-outline" id="fact-btn" aria-label="Generate a new ocean fun fact">
+          <i class="fas fa-random" aria-hidden="true"></i> New Fun Fact
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== COUNTERS ======================== -->
+  <section class="section counter-section" aria-label="Ocean statistics counters">
+    <div class="counter-ocean" aria-hidden="true">
+      <div class="co-wave w1"></div>
+      <div class="co-wave w2"></div>
+    </div>
+    <div class="container">
+      <div class="counters-grid">
+        <div class="counter-item reveal" role="article">
+          <div class="counter-emoji" aria-hidden="true">🌊</div>
+          <div class="counter-num" data-target="361" data-suffix="M km²">0</div>
+          <div class="counter-label">Total Ocean Area</div>
+        </div>
+        <div class="counter-item reveal" role="article">
+          <div class="counter-emoji" aria-hidden="true">🧊</div>
+          <div class="counter-num" data-target="5" data-suffix="%">0</div>
+          <div class="counter-label">Ocean Explored</div>
+        </div>
+        <div class="counter-item reveal" role="article">
+          <div class="counter-emoji" aria-hidden="true">🐠</div>
+          <div class="counter-num" data-target="230" data-suffix="K+ species">0</div>
+          <div class="counter-label">Known Marine Species</div>
+        </div>
+        <div class="counter-item reveal" role="article">
+          <div class="counter-emoji" aria-hidden="true">🌡️</div>
+          <div class="counter-num" data-target="1" data-suffix="°C rise">0</div>
+          <div class="counter-label">Avg Ocean Temp Rise</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== GALLERY ======================== -->
+  <section id="gallery" class="section gallery-section" aria-labelledby="gallery-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Visual Journey</span>
+        <h2 id="gallery-heading" class="section-title">Ocean Gallery</h2>
+        <p class="section-subtitle">A visual celebration of our magnificent oceans — click any image to explore</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="gallery-item gi-large" tabindex="0" role="button" aria-label="View coral reef image" data-caption="Vibrant coral reef ecosystem teeming with life">
+          <div class="gallery-img gi-coral" aria-hidden="true">
+            <div class="gallery-scene">🪸🐠🐡🦀🦞🐙💫</div>
+          </div>
+          <div class="gallery-overlay"><span>Coral Kingdom</span></div>
+        </div>
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View whale image" data-caption="Blue whale — the largest creature on Earth">
+          <div class="gallery-img gi-whale" aria-hidden="true">
+            <div class="gallery-scene">🐋🌊💙✨</div>
+          </div>
+          <div class="gallery-overlay"><span>Blue Whale</span></div>
+        </div>
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View turtle image" data-caption="Sea turtle gracefully navigating ocean currents">
+          <div class="gallery-img gi-turtle" aria-hidden="true">
+            <div class="gallery-scene">🐢🌊🌿✨</div>
+          </div>
+          <div class="gallery-overlay"><span>Sea Turtle</span></div>
+        </div>
+        <div class="gallery-item gi-large" tabindex="0" role="button" aria-label="View deep sea image" data-caption="The mysterious bioluminescent deep sea world">
+          <div class="gallery-img gi-deep" aria-hidden="true">
+            <div class="gallery-scene">🦑🐙🌑✨🔵💜</div>
+          </div>
+          <div class="gallery-overlay"><span>Deep Abyss</span></div>
+        </div>
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View dolphin pod image" data-caption="Dolphins jumping at sunset — nature's joy">
+          <div class="gallery-img gi-dolphin" aria-hidden="true">
+            <div class="gallery-scene">🐬🐬🌅🌊</div>
+          </div>
+          <div class="gallery-overlay"><span>Dolphin Pod</span></div>
+        </div>
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View mangrove image" data-caption="Mangrove forest — guardian of the coastline">
+          <div class="gallery-img gi-mangrove" aria-hidden="true">
+            <div class="gallery-scene">🌿🦩🦀🌊💚</div>
+          </div>
+          <div class="gallery-overlay"><span>Mangrove Forest</span></div>
+        </div>
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View shark image" data-caption="Great white shark — apex predator of the sea">
+          <div class="gallery-img gi-shark" aria-hidden="true">
+            <div class="gallery-scene">🦈🌊🔵⚡</div>
+          </div>
+          <div class="gallery-overlay"><span>Great White</span></div>
+        </div>
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View polar sea image" data-caption="Arctic ice fields — melting sentinels of climate change">
+          <div class="gallery-img gi-arctic" aria-hidden="true">
+            <div class="gallery-scene">🧊🐧❄️🌨️💙</div>
+          </div>
+          <div class="gallery-overlay"><span>Arctic Waters</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button class="lb-close" id="lb-close" aria-label="Close lightbox">&times;</button>
+    <div class="lb-content">
+      <div class="lb-image" id="lb-image" aria-hidden="true"></div>
+      <p class="lb-caption" id="lb-caption"></p>
+    </div>
+  </div>
+
+  <!-- ======================== BLOG ======================== -->
+  <section id="blog" class="section blog-section" aria-labelledby="blog-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Articles</span>
+        <h2 id="blog-heading" class="section-title">Ocean Insights</h2>
+        <p class="section-subtitle">Stay informed with the latest ocean conservation news and research</p>
+      </div>
+      <div class="blog-grid">
+        <article class="blog-card reveal glass-card" tabindex="0">
+          <div class="blog-badge">Research</div>
+          <div class="blog-icon" aria-hidden="true">🪸</div>
+          <div class="blog-meta"><span>March 2025</span> · <span>5 min read</span></div>
+          <h3>Coral Restoration Breakthroughs</h3>
+          <p>Scientists have successfully cultivated heat-resistant coral strains using selective breeding, offering new hope for reef restoration in warming waters. Pilot programs in the Great Barrier Reef show 70% survival rates in bleaching events.</p>
+          <a href="#" class="blog-link" aria-label="Read more about coral restoration">Read More →</a>
+        </article>
+        <article class="blog-card reveal glass-card" tabindex="0">
+          <div class="blog-badge">Policy</div>
+          <div class="blog-icon" aria-hidden="true">🌐</div>
+          <div class="blog-meta"><span>February 2025</span> · <span>4 min read</span></div>
+          <h3>The High Seas Treaty Explained</h3>
+          <p>The landmark 2023 UN High Seas Treaty provides a legal framework to create marine protected areas in international waters for the first time. As ratifications accumulate in 2025, implementation is accelerating across all ocean basins.</p>
+          <a href="#" class="blog-link" aria-label="Read more about the High Seas Treaty">Read More →</a>
+        </article>
+        <article class="blog-card reveal glass-card" tabindex="0">
+          <div class="blog-badge">Innovation</div>
+          <div class="blog-icon" aria-hidden="true">♻️</div>
+          <div class="blog-meta"><span>January 2025</span> · <span>6 min read</span></div>
+          <h3>Ocean Cleanup Tech in 2025</h3>
+          <p>From autonomous drones filtering microplastics to biodegradable fishing gear, 2025 has seen an explosion of ocean cleanup innovations. The Ocean Cleanup project reports having removed over 10 million kilograms of plastic from the Pacific.</p>
+          <a href="#" class="blog-link" aria-label="Read more about ocean cleanup technology">Read More →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CONTACT ======================== -->
+  <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Connect</span>
+        <h2 id="contact-heading" class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Share your thoughts, ask questions, or join our conservation community</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info reveal">
+          <div class="ci-item">
+            <div class="ci-icon" aria-hidden="true">🌊</div>
+            <div>
+              <h4>Our Mission</h4>
+              <p>Raising awareness about ocean conservation to protect marine ecosystems for future generations.</p>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon" aria-hidden="true">📧</div>
+            <div>
+              <h4>Email Us</h4>
+              <p>ocean@blueplanet.org</p>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon" aria-hidden="true">📍</div>
+            <div>
+              <h4>Global Initiative</h4>
+              <p>Operating in 50+ countries across all ocean regions</p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Follow us on Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            <a href="#" class="social-btn" aria-label="Follow us on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" class="social-btn" aria-label="Like us on Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+            <a href="#" class="social-btn" aria-label="Watch us on YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <form class="contact-form reveal glass-card" id="contact-form" novalidate aria-label="Contact form">
+          <div class="form-group">
+            <label for="name">Your Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" placeholder="e.g. Jacques Cousteau" required aria-required="true" autocomplete="name" />
+            <span class="form-error" id="name-error" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" placeholder="ocean@example.com" required aria-required="true" autocomplete="email" />
+            <span class="form-error" id="email-error" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic" aria-label="Select a topic">
+              <option value="">Select a topic...</option>
+              <option value="conservation">Conservation</option>
+              <option value="research">Research</option>
+              <option value="volunteering">Volunteering</option>
+              <option value="partnership">Partnership</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Share your thoughts about ocean conservation..." required aria-required="true"></textarea>
+            <span class="form-error" id="message-error" role="alert"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" aria-label="Submit contact form">
+            <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
+          </button>
+          <div class="form-success hidden" id="form-success" role="alert">
+            <i class="fas fa-check-circle" aria-hidden="true"></i> Message sent! We'll respond within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-ocean" aria-hidden="true">
+      <div class="fo-wave w1"></div>
+      <div class="fo-wave w2"></div>
+    </div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">🌊 BluePlanet</div>
+          <p>A platform dedicated to educating the world about ocean conservation and the UN Sustainable Development Goal 14.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="footer-nav">
+          <h4>Quick Links</h4>
+          <nav aria-label="Footer navigation">
+            <a href="#about">About SDG 14</a>
+            <a href="#ecosystems">Ecosystems</a>
+            <a href="#biodiversity">Biodiversity</a>
+            <a href="#threats">Threats</a>
+            <a href="#conservation">Conservation</a>
+            <a href="#quiz">Quiz</a>
+          </nav>
+        </div>
+        <div class="footer-nav">
+          <h4>Resources</h4>
+          <nav aria-label="Footer resources navigation">
+            <a href="https://sdgs.un.org/goals/goal14" target="_blank" rel="noopener noreferrer">UN SDG 14 Official</a>
+            <a href="https://www.oceanconservancy.org" target="_blank" rel="noopener noreferrer">Ocean Conservancy</a>
+            <a href="https://www.worldwildlife.org" target="_blank" rel="noopener noreferrer">WWF Ocean</a>
+            <a href="https://theoceancleanup.com" target="_blank" rel="noopener noreferrer">The Ocean Cleanup</a>
+            <a href="https://iucnredlist.org" target="_blank" rel="noopener noreferrer">IUCN Red List</a>
+          </nav>
+        </div>
+        <div class="footer-pledge">
+          <h4>Take the Pledge</h4>
+          <p>Commit to one ocean-friendly action per day</p>
+          <button class="btn btn-outline btn-sm" id="pledge-btn" aria-label="Take the ocean pledge">🤝 I Pledge to Help</button>
+          <div id="pledge-counter" class="pledge-count" aria-live="polite">
+            <span id="pledge-num">12,483</span> people have pledged
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 BluePlanet | Life Below Water — SDG Goal 14 Awareness Platform</p>
+        <p>Data sources: UN Environment Programme, IPCC, IUCN, NOAA, Ocean Conservancy</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== BACK TO TOP ======================== -->
+  <button id="back-to-top" class="back-to-top hidden" aria-label="Back to top" title="Back to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
